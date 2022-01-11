@@ -282,7 +282,7 @@ Adds title and contig size to the visualization, and allows to modify the legend
 Parses color schemes.
 
 ## Output <a name="outputfiles"></a>
-Resulting images are saved as **\[name\].svg** and **\[name\].png** (name being specified with output_file argument or “circos”, by default). In case of a complete genome, individual contig image files are stored in a **\[name\]** subdirectory as **\[name\]-contig_\[i\].png** with i in \[1, the number of circles\]. 
+Resulting images are saved as **\[name\].svg** and **\[name\].png** (name being specified with `output_file` argument or, by default, circos. In case of a complete genome, individual contig image files are stored in a **\[name\]** subdirectory as **\[name\]-contig_\[i\].png** with i in \[1, the number of circles\]. 
 
 ## Publication <a name="pub"></a>
 WIP
