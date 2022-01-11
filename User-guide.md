@@ -4,7 +4,7 @@
 
 **GenoVi**  generates circular genome representations for complete or draft bacterial and archaeal genomes. GenoVi pipeline combines several python scripts to automatically generate all needed files for Circos, including customizable options for color palettes, fonts, font format, background color and scaling options for complete genomes comprising more than one replicon. Optionally, GenoVi built-in workflow integrates DeepNOG to annotate COG categories using alignment-free methods with user-defined thresholds.
 
-![Diagram](https://github.com/robotoD/GenoVi/tree/main/Figures/Diagram.png)
+![](https://github.com/robotoD/GenoVi/blob/main/Figures/Diagram.png)
 
 ## Table of contents <a name="index"></a>
 1. [Description](#descr)
@@ -105,7 +105,7 @@ genovi [-h] [options ..] -i input_file -s status
 ```
 genovi -i input_test/Corynebacterium_alimapuense_VA37.gbk -s draft --cs beach --cogs_unclassified
 ```
-![Corynebacterium alimapuense VA37](output_test/Corynebacterium_alimapuense_VA37-no_cogs.svg "Corynebacterium_alimapuense_VA37")
+![](https://github.com/robotoD/GenoVi/blob/main/output_test/Corynebacterium_alimapuense_VA37-no_cogs.svg)
 
 This command will render a basic genome representation in png and svg formats, using the `beach` color scheme. All contigs from Corynebacterium alimapuense VA37’s genome are drawn in a single circle (default behaviour). From outside to inside are displayed the contigs length (black and white) shows each contig in a different tone: The first one in white, the second in black, and so on. Then, positive and negative strand coding sequences (CDSs), respectively. GC content, and finally, GC skew.
 
@@ -113,7 +113,7 @@ This command will render a basic genome representation in png and svg formats, u
 ```
 genovi -i input_test/Acinetobacter_radioresistens_DD78.gbff --cs ice -s complete --size
 ```
-![Acinetobacter radioresistens DD78](output_test/Acinetobacter_radioresistens_DD78.svg "Acinetobacter_radioresistens_DD78")
+![](https://github.com/robotoD/GenoVi/blob/main/output_test/Acinetobacter_radioresistens_DD78.svg)
 
 This command renders an image separating each scaffold as an independent chromosome or plasmid showing its size in the middle. Additional image files are generated for each chromosome or plasmid, as **1.png** and **1.svg**, **2.png** and **2.svg**, and so on.
 
@@ -123,7 +123,7 @@ Supplementary to described representations, the image includes two colored circu
 ```
 genovi -i input_test/Acinetobacter_radioresistens_DD78.gbff --cs fire --scale linear --alignment “<” -l -s complete
 ```
-![Acinetobacter radioresistens DD78 with fire palette](output_test/fire_radioresistens.svg "Acinetobacter_radioresistens_DD78_fire")
+![](https://github.com/robotoD/GenoVi/blob/main/output_test/fire_radioresistens.svg)
 
 By default, circles are scaled using a square root scale, so small plasmids are still visible. If it is important to maintain a linear scale, you may specify it explicitly with `--scale linear`.
 Circles order can be changed, putting them on a line or using more complex ordering like this one, where the chromosome is on the left side and plasmids are lined up on the right.
@@ -137,13 +137,13 @@ Caption is hidden when adding `-l`.
 ### Status <a name="stat"></a>
 `-s, --status`. Specify wether your genome is complete or draft. If `draft` is selected (default), then each contig is drawn in the same circular genome representation. If `complete` is selected, then GenoVi draws a different circle for each contig, generating several figures, one for each contig and a concatenated one. Below is shown Paraburkholderia Xenovorans’ genome drawn as both draft and complete genome.
 
-![Paraburkholderia xenovorans LB400 as a draft genome drawing](output_test/Paraburkholder_xenovorans_LB400-draft.png "Paraburkholderia xenovorans LB400 as a draft genome drawing")
+![](https://github.com/robotoD/GenoVi/blob/main/output_test/Paraburkholder_xenovorans_LB400-draft.png)
 <p align = "center">
 Paraburkholderia xenovorans LB400 as a draft genome drawing
 </p>
 
 
-![Paraburkholderia xenovorans LB400 as a complete genome drawing](output_test/Paraburkholder_xenovorans_LB400-complete.png "Paraburkholderia xenovorans LB400 as a complete genome drawing")
+![](https://github.com/robotoD/GenoVi/blob/main/output_test/Paraburkholder_xenovorans_LB400-complete.png)
 <p align = "center">
 Paraburkholderia xenovorans LB400 as a complete genome drawing
 </p>
@@ -220,7 +220,7 @@ In the case of a complete genome, **tem** directory files will be generated for 
 ### Color scheme <a name="color"></a>
 `-cs`, `--color_scheme`. Prebuilt color scheme to use. Available color schemes include: `neutral`, `blue`, `purple`, `soil`, `grayscale`, `velvet`, `pastel`, `ocean`, `wood`, `beach`, `desert`, `ice`, `island`, `forest`, `toxic`, `fire`, `spring`. Color of specific parts of the image can be modified individually, as `--background`, `--CDS_positive_color`, `--CDS_negative_color`, `--tRNA_color`, `--rRNA_color`, `--GC_content_color`, `--GC_skew_color`, and `--GC_skew_line_color`.
 
-![Prebuilt color schemes](https://github.com/robotoD/GenoVi/tree/main/Figures/Palettes.png "Prebuilt color schemes")
+![](https://github.com/robotoD/GenoVi/blob/main/Figures/Palettes.png)
 
 ## Scripts <a name="scripts"></a>
 
