@@ -1,8 +1,8 @@
-# <h1 align="center" id="heading">GenoVi: Genome Visualizer Software</h1>
+# <h1 align="center" id="heading">GenoVi: Genome Visualiser Software</h1>
 
 ## Description <a name="descr"></a>
 
-**GenoVi**  generates circular genome representations for complete or draft bacterial and archaeal genomes. GenoVi pipeline combines several python scripts to automatically generate all needed files for Circos, including customizable options for color palettes, fonts, font format, background color and scaling options for complete genomes comprising more than one replicon. Optionally, GenoVi built-in workflow integrates DeepNOG to annotate COG categories using alignment-free methods with user-defined thresholds.
+**GenoVi**  generates circular genome representations for complete or draft bacterial and archaeal genomes. GenoVi pipeline combines several python scripts to automatically generate all needed files for Circos, including customisable options for colour palettes, fonts, font format, background colour and scaling options for complete genomes comprising more than one replicon. Optionally, GenoVi built-in workflow integrates DeepNOG to annotate COG categories using alignment-free methods with user-defined thresholds.
 
 ![](https://github.com/robotoD/GenoVi/blob/main/Figures/Diagram.png)
 
@@ -68,7 +68,7 @@ genovi [-h] [options ..] -i input_file -s status
 * `--version`. Shows the currently installed version of genovi.
 
 ### COGs:
-* `-cu`, `--cogs`_unclassified. Do not classify each coding sequence into Clusters of Orthologous Groups of proteins (COGs).
+* `-cu`, `--cogs`_unclassified. Does not classify each coding sequence into Clusters of Orthologous Groups of proteins (COGs).
 * `-b`, `--deepnog`_confidence_threshold. DeepNOG confidence threshold range \[0,1\] Default: 0. If provided, predictions below the threshold are discarded.
 
 ### Format:
@@ -79,24 +79,24 @@ genovi [-h] [options ..] -i input_file -s status
 * `-v`, `--verbose`. Verbose or in console log messages activated.
 
 ### Text:
-* `-c`, `--captions_not_included`.  Do not include captions in the figure.
+* `-c`, `--captions_not_included`.  Does not include captions in the figure.
 * `-cp`, `--captions_position`. Captions position. Options: `left`, `right`, `auto`.
 * `-t`, `--title`. Figure title.
 * `--title_position`. Title position. Options: `center`, `top`, `bottom`.
 * `--italic_words`. How many title words should be written in italic. Default: `2`.
-* `--size`. Display genome size of each independent circular representation.
+* `--size`. Displays genome size of each independent circular representation.
 
-### Colors:
-* `-cs`, `--color_scheme`. Prebuilt color scheme to use for CDS, RNAs and GC analysis. Options: `neutral`, `blue`, `purple`, `soil`, `grayscale`, `velvet`, `pastel`, `ocean`, `wood`, `beach`, `desert`, `ice`, `island`, `forest`, `toxic`, `fire`, `spring`.
-* `-bc`, `--background`. Background color, in R, G, B format. Default: `transparent`.
-* `-fc`, `--font_color`. Font color. Default: `black`.
-* `-pc`, `--CDS_positive_color`. Color for positive CDSs, in R, G, B format. Default: `'180, 205, 222'`.
-* `-nc`, `--CDS_negative_color`. Color for negative CDSs, in R, G, B format. Default: `'53, 176, 42'`.
-* `-tc`, `--tRNA_color`. Color for tRNAs, in R, G, B format. Default: `'150, 5, 50'`.
-* `-rc`, `--rRNA_color`. Color for rRNAs, in R, G, B format. Default: `'150, 150, 50'`.
-* `-cc`, `--GC_content_color`. Color for GC content, in R, G, B format. Default: `'23, 0, 115'`.
-* `-sc`, `--GC_skew_color`. Color scheme for positive and negative GC skew. A pair of RGB colors. Default: `'140, 150, 198 - 158, 188, 218'`.
-* `-sl`, `--GC_skew_line_color`. Color for GC skew line. Default: `black`.
+### Colours:
+* `-cs`, `--color_scheme`. Prebuilt colour scheme to use for CDS, RNAs and GC analysis. Options: `neutral`, `blue`, `purple`, `soil`, `grayscale`, `velvet`, `pastel`, `ocean`, `wood`, `beach`, `desert`, `ice`, `island`, `forest`, `toxic`, `fire`, `spring`.
+* `-bc`, `--background`. Background colour, in R, G, B format. Default: `transparent`.
+* `-fc`, `--font_color`. Font colour. Default: `black`.
+* `-pc`, `--CDS_positive_color`. Colour for positive CDSs, in R, G, B format. Default: `'180, 205, 222'`.
+* `-nc`, `--CDS_negative_color`. Colour for negative CDSs, in R, G, B format. Default: `'53, 176, 42'`.
+* `-tc`, `--tRNA_color`. Colour for tRNAs, in R, G, B format. Default: `'150, 5, 50'`.
+* `-rc`, `--rRNA_color`. Colour for rRNAs, in R, G, B format. Default: `'150, 150, 50'`.
+* `-cc`, `--GC_content_colour`. Colour for GC content, in R, G, B format. Default: `'23, 0, 115'`.
+* `-sc`, `--GC_skew_color`. Colour scheme for positive and negative GC skew. A pair of RGB colours. Default: `'140, 150, 198 - 158, 188, 218'`.
+* `-sl`, `--GC_skew_line_color`. Colour for GC skew line. Default: `black`.
 
 ## Tutorials <a name="tuts"></a>
 
@@ -107,7 +107,7 @@ genovi -i input_test/Corynebacterium_alimapuense_VA37.gbk -s draft --cs beach --
 ```
 ![](https://github.com/robotoD/GenoVi/blob/main/output_test/Corynebacterium_alimapuense_VA37-no_cogs.svg)
 
-This command will render a basic genome representation in png and svg formats, using the `beach` color scheme. All contigs from Corynebacterium alimapuense VA37’s genome are drawn in a single circle (default behaviour). From outside to inside are displayed the contigs length (black and white) shows each contig in a different tone: The first one in white, the second in black, and so on. Then, positive and negative strand coding sequences (CDSs), respectively. GC content, and finally, GC skew.
+This command will render a basic genome representation in png and svg formats, using the `beach` colour scheme. All contigs from Corynebacterium alimapuense VA37’s genome are drawn in a single circle (default behaviour). From outside to inside, the contigs length (each contig alternatively depicted in black and white), positive and negative strand coding sequences (CDSs), respectively, GC content, and finally, GC skew are displayed.
 
 ### Complete genome tutorial <a name="tut2"></a>
 ```
@@ -117,7 +117,7 @@ genovi -i input_test/Acinetobacter_radioresistens_DD78.gbff --cs ice -s complete
 
 This command renders an image separating each scaffold as an independent chromosome or plasmid showing its size in the middle. Additional image files are generated for each chromosome or plasmid, as **1.png** and **1.svg**, **2.png** and **2.svg**, and so on.
 
-Supplementary to described representations, the image includes two colored circumferences showing a DeepNOG COG classification of each CDS.
+Supplementary to the representations described above, the image includes two colored circumferences showing a DeepNOG COG classification of each CDS.
 
 ### Other options tutorial <a name="tut3"></a>
 ```
@@ -125,7 +125,7 @@ genovi -i input_test/Acinetobacter_radioresistens_DD78.gbff --cs fire --scale li
 ```
 ![](https://github.com/robotoD/GenoVi/blob/main/output_test/fire_radioresistens.svg)
 
-By default, circles are scaled using a square root scale, so small plasmids are still visible. If it is important to maintain a linear scale, you may specify it explicitly with `--scale linear`.
+By default, circles are scaled using a square root scale, so small plasmids are still visible. If a linear scale is needed, you may specify it explicitly with `--scale linear`.
 Circles order can be changed, putting them on a line or using more complex ordering like this one, where the chromosome is on the left side and plasmids are lined up on the right.
 Caption is hidden when adding `-l`.
 
@@ -135,7 +135,7 @@ Caption is hidden when adding `-l`.
 `-i, --input_file`. This mandatory argument specifies the path of the annotated genome file to be drawn. Accepted files are GenBank file format (.gbk and .gbff).
 
 ### Status <a name="stat"></a>
-`-s, --status`. Specify wether your genome is complete or draft. If `draft` is selected (default), then each contig is drawn in the same circular genome representation. If `complete` is selected, then GenoVi draws a different circle for each contig, generating several figures, one for each contig and a concatenated one. Below is shown Paraburkholderia Xenovorans’ genome drawn as both draft and complete genome.
+`-s, --status`. Specify whether your genome is complete or draft. If `draft` is selected (default), then each contig is drawn in the same circular genome representation. If `complete` is selected, then GenoVi draws a different circle for each contig, generating several figures, one for each contig and a concatenated one. Below, the Paraburkholderia xenovorans’ genome is shown as a complete and draft genome.
 
 ![](https://github.com/robotoD/GenoVi/blob/main/output_test/Paraburkholder_xenovorans_LB400-draft.png)
 <p align = "center">
@@ -164,20 +164,20 @@ Paraburkholderia xenovorans LB400 as a complete genome drawing
 `-b, --deepnog_confidence_threshold`. DeepNOG confidence threshold range \[0, 1\]. Predictions below the threshold are discarded. This is equivalent to DeepNOG's `infer -c/--confidence`_threshold argument.
 
 ### Alignment <a name="alig"></a> 
-`-a`, `--alignment`. While drawing a complete genome, circular representation of each contig can be aligned in different ways. `A`: First contig above and the rest below on a horizontal line. `<`: First contig left and the rest right, on a vertical line. And `U`: First and second contig top and the rest below on a horizontal line.
+`-a`, `--alignment`. When drawing a complete genome, circular representation of each contig can be aligned in three ways. `A`: First contig above and the rest below aligned horizontally. `<`: First contig left and the rest depicted on the right, aligned vertically. And `U`: First and second contig top and the rest below, aligned horizontally.
 
 ### Scale <a name="scale"></a> 
-`--scale`. While drawing a complete genome, each circular representation relative size can be determined in several ways. A linear scale makes circular representations proportional to the size of each contig. A variable scale place each circular representation in a rectangle indicating the scale. Default case is `sqrt`, a square root scale.
+`--scale`. When drawing a complete genome, the relative size of each circular representation can be determined in three ways. A linear scale depicts circular representations proportional to the size of each contig. If variable is chosen, each circular representation is depicted in a variable scale, shown in a rectangle indicating the scale (X times). Default case is `sqrt`, a square root scale.
 
 ### Keep temporary files <a name="temp"></a> 
 `-k`, `--keep_temporary_files`. Multiple files will be generated within the user’s project folder and by default will be deleted upon completion. Specifying this argument stops deletion of the files. Generated files are:
 * **circos.conf:** Main CIRCOS configuration file.
-* **conf/colors_fonts_patterns.conf:** Imports several files from the Circos distribution in order to define colors, fonts and fill patterns.
+* **conf/colors_fonts_patterns.conf:** Imports several files from the Circos distribution in order to define colours, fonts and fill patterns.
 * **conf/highlight.conf:** Defines ideogram highlights.
 * **conf/housekeeping.conf:** Defines system and debug parameters.
 * **conf/image.conf:** Imports generic Circos image configuration and background.
 * **conf/ticks.conf:** Defines tick mark formatting.
-* **temp/_bands.kar:** Contains band annotation positions of contigs and their color.
+* **temp/_bands.kar:** Contains band annotation positions of contigs and their colour.
 * **temp/_CDS_neg.txt:** Defines band annotation positions of negative-sense-strand coding sequences.
 * **temp/_CDS_pos.txt:** Defines band annotation positions of positive-sense-strand coding sequences.
 * **temp/gbk_converted.fna:** nucleotide fasta file converted from the original gbk.
@@ -200,7 +200,7 @@ In the case of a complete genome, **tem** directory files will be generated for 
 `-v`, `--verbose`. Displays additional information while executing GenoVi.
 
 ### Captions not included <a name="captions"></a>
-`-c`, `--captions_not_included`. By default, generated images include a caption with COGs and other colors. Use this flag to stop the program from including this caption.
+`-c`, `--captions_not_included`. By default, generated images include a caption with COGs and other colours. Use this flag to stop the program from including this caption.
 
 ### Captions position <a name="captpos"></a>
 `-cp`, `--captions_position`. Caption position. Options: `left`, `right` or `auto`. 
@@ -218,7 +218,7 @@ In the case of a complete genome, **tem** directory files will be generated for 
 `--size`. To display the genome size (in base pairs) of each circular representation.
 
 ### Color scheme <a name="color"></a>
-`-cs`, `--color_scheme`. Prebuilt color scheme to use. Available color schemes include: `neutral`, `blue`, `purple`, `soil`, `grayscale`, `velvet`, `pastel`, `ocean`, `wood`, `beach`, `desert`, `ice`, `island`, `forest`, `toxic`, `fire`, `spring`. Color of specific parts of the image can be modified individually, as `--background`, `--CDS_positive_color`, `--CDS_negative_color`, `--tRNA_color`, `--rRNA_color`, `--GC_content_color`, `--GC_skew_color`, and `--GC_skew_line_color`.
+`-cs`, `--color_scheme`. Prebuilt colour scheme to use. Available colour schemes include: `neutral`, `blue`, `purple`, `soil`, `grayscale`, `velvet`, `pastel`, `ocean`, `wood`, `beach`, `desert`, `ice`, `island`, `forest`, `toxic`, `fire`, `spring`. Colour of specific parts of the image can be modified individually, as `--background`, `--CDS_positive_color`, `--CDS_negative_color`, `--tRNA_color`, `--rRNA_color`, `--GC_content_color`, `--GC_skew_color`, and `--GC_skew_line_color`.
 
 ![](https://github.com/robotoD/GenoVi/blob/main/Figures/Palettes.png)
 
@@ -248,10 +248,10 @@ Input:
 * Mac GC content (`--content_max`/`--max_GC_content`): Maximum GC content. Default `100`.
 * Min GC skew (`--skew_min`/`min_GC_skew`): Minimum GC skew. Default `-1`.
 * Max GC skew (`--skew_max`/`--max_GC_skew`): Maximum GC skew. Default `1`.
-* GC content color (`-cc`/`--GC_content_color`): GC content color. Default: `'23, 0, 115'`.
-* GC skew color (`-sc`/`--GC_skew_color`)
-* CDS positive color (`-pc`/`--CDS_positive_color`): Positive CDSs color.
-* CDS negative color (`-pc`/`--CDS_negative_color`): Negative CDSs color.
+* GC content colour (`-cc`/`--GC_content_color`): GC content colour. Default: `'23, 0, 115'`.
+* GC skew colour (`-sc`/`--GC_skew_color`)
+* CDS positive colour (`-pc`/`--CDS_positive_color`): Positive CDSs colour.
+* CDS negative colour (`-pc`/`--CDS_negative_color`): Negative CDSs colour.
 
 ### GC_analysis.py
 Calculates GC percentage and GC skew of the genomic sequence, and writes them down to files.
@@ -270,16 +270,16 @@ Transforms GenBank flat files into protein fasta format files. The output has th
 Transforms GenBank flat files into nucleotide fasta format files. The output has the same name as the original file.
 
 ### mergeImages.py
-Generates a .svg file with all scaled genome visualizations. 
+Generates a .svg file with all scaled genome visualisations. 
 
 Input: List of dictionaries that includes filenames and each image desired size. e.g.  \[\{"fileName": "img1.svg", "size": 30000\}, \{"fileName": "img2.svg", "size": 10000\}\].
 
 
 ### addText.py
-Adds title and contig size to the visualization, and allows to modify the legend color.
+Adds title and contig size to the visualisation, and allows to modify the legend colour.
 
 ### colors.py
-Parses color schemes.
+Parses colour schemes.
 
 ## Output <a name="outputfiles"></a>
 Resulting images are saved as **\[name\].svg** and **\[name\].png** (name being specified with `output_file` argument or, by default, circos. In case of a complete genome, individual contig image files are stored in a **\[name\]** subdirectory as **\[name\]-contig_\[i\].png** with i in \[1, the number of circles\].
@@ -287,10 +287,10 @@ Resulting images are saved as **\[name\].svg** and **\[name\].png** (name being 
 Besides images, if `-k` or `--keep_temporary_files` was called, files described in [arguments](#temp) will also be stored. 
 
 ## Publication <a name="pub"></a>
-WIP
+Cumsille et al., 2022
 
 ## Acknowledgments <a name="ack"></a>
-WIP
+
 
 ## Citation and License
 
