@@ -81,7 +81,7 @@ genovi [-h] [options ..] -i input_file -s status
 ### Text:
 * `-c`, `--captions_not_included`.  Does not include captions in the figure.
 * `-cp`, `--captions_position`. Captions position. Options: `left`, `right`, `auto`.
-* `-t`, `--title`. Figure title.
+* `-t`, `--title`. Figure title. Use quotation marks
 * `--title_position`. Title position. Options: `center`, `top`, `bottom`.
 * `--italic_words`. How many title words should be written in italic. Default: `2`.
 * `--size`. Displays genome size of each independent circular representation.
