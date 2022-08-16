@@ -103,7 +103,7 @@ genovi [-h] [options ..] -i input_file -s status
 ### Draft genome basic tutorial <a name="tut1"></a>
 
 ```
-genovi -i input_test/Corynebacterium_alimapuense_VA37.gbk -s draft --cs beach --cogs_unclassified
+genovi -i input_test/Corynebacterium_alimapuense_VA37.gbk -s draft -cs beach --cogs_unclassified
 ```
 ![](https://github.com/robotoD/GenoVi/blob/main/output_test/Corynebacterium_alimapuense_VA37-no_cogs.svg)
 
@@ -111,7 +111,7 @@ This command will render a basic genome representation in png and svg formats, u
 
 ### Complete genome tutorial <a name="tut2"></a>
 ```
-genovi -i input_test/Acinetobacter_radioresistens_DD78.gbff --cs ice -s complete --size
+genovi -i input_test/Acinetobacter_radioresistens_DD78.gbff -cs ice -s complete --size
 ```
 ![](https://github.com/robotoD/GenoVi/blob/main/output_test/Acinetobacter_radioresistens_DD78.svg)
 
@@ -121,7 +121,7 @@ Supplementary to the representations described above, the image includes two col
 
 ### Other options tutorial <a name="tut3"></a>
 ```
-genovi -i input_test/Acinetobacter_radioresistens_DD78.gbff --cs fire --scale linear --alignment “<” -l -s complete
+genovi -i input_test/Acinetobacter_radioresistens_DD78.gbff -cs fire --scale linear --alignment “<” -l -s complete
 ```
 ![](https://github.com/robotoD/GenoVi/blob/main/output_test/fire_radioresistens.svg)
 
