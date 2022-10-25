@@ -157,11 +157,45 @@ Paraburkholderia xenovorans LB400 as a complete genome drawing
 ### Output file <a name="version"></a>
 `-o`, `--output_file`. Output file name. GenoVi generates the image in both vectorial (svg) and pixel (png) formats. This argument specifies the name of the image to create, and the directory name to include additional figures, if `--status complete` is defined. File extension should not be included as part of this argument.
 
-### Cogs unclassified <a name="cogs"></a> 
+### Cogs unclassified <a name="cogsu"></a> 
 `-cu`, `--cogs_unclassified`. By default, DeepNOG predicts Clusters of Orthologous Groups of proteins (COGs) of each coding sequence (CDS). Use this flag to specify you do not want CDSs to be classified into COGs. This will allow you to save time and run the program even if you don’t have DeepNOG installed in your machine.
 
 ### Deepnog threshold <a name="deepnog"></a>
 `-b, --deepnog_confidence_threshold`. DeepNOG confidence threshold range \[0, 1\]. Predictions below the threshold are discarded. This is equivalent to DeepNOG's `infer -c/--confidence`_threshold argument.
+
+### Cogs <a name="cogs"></a> 
+`--cogs`. By default, the figure shows COG classification of every CDS. This might difficult to see the important information. Using this argument you may specify a specific set of COG categories to draw. The argument received is a string where each character represents a specific COG category, according to this table:
+
+| Character | COG    |
+| --------- | ------- |
+| D        | Cell cycle control, advision, chromosome partitioning |
+| M        | Cell wall/membrane/envelope biogenesis               |
+| N        | Cell motility                                        |
+| O        | Post translational modification, protein turnover, chaperones |
+| T        | Signal transduction mechanism |
+| U        | Intracellular trafficking, secretion and vesicular transport |
+| V        | Defense mechanism |
+| W        | Extracellular structures |
+| Y        | Nuclear structure |
+| Z        | Cytoskeleton |
+| A        | RNA processing and modification |
+| B        | Chromatin structure and dynamics |
+| J        | Translation, ribosomal structure and biogenesis |
+| K        | Transcription |
+| L        | Replication, recombination and repair |
+| X        | Mobilome: prophages, transposons |
+| C        | Energy production and conversion |
+| E        | Amino acid transport and metabolism |
+| F        | Nucleotide transport and metabolism |
+| G        | Carbohydrate transport and metabolism |
+| H        | Coenzyme transport and metabolism |
+| I        | Lipid transport and metabolism |
+| P        | Inorganic ion transport and metabolism |
+| Q        | Secondary metabolites biosynthesis, transport and metabolism |
+| R        | General function prediction only |
+| S        | Function unknown |
+
+There are also a few shortcuts available: ``cel-`` for ``DMNOTUVWYZ`` (cellular processes and signaling), ``inf-`` for ``ABJKLX`` (information storage and processing), ``met-`` for ``CEFGHIPQ`` (metabolism) and finally ``poo-`` for poorly characterized sequences.
 
 ### Alignment <a name="alig"></a> 
 `-a`, `--alignment`. When drawing a complete genome, circular representation of each contig can be aligned in three ways. `A`: First contig above and the rest below aligned horizontally. `<`: First contig left and the rest depicted on the right, aligned vertically. And `U`: First and second contig top and the rest below, aligned horizontally.
