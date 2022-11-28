@@ -57,10 +57,9 @@ pip install genovi
 ```
 genovi [-h] [options ..] -i input_file -s status
 ```
-
 ### Main arguments
 * `-i`, `--input_file`. GenBank input file path.
-* `-o`, `--output_file`.  Output file name. Default: circos.
+* `-o`, `--output_file`.  Output file name. Default: genovi.
 * `-s`, `--status`. “complete” or “draft”. Complete genomes are drawn as separate circles for each contig/replicon.
 
 ### Information:
@@ -68,50 +67,53 @@ genovi [-h] [options ..] -i input_file -s status
 * `--version`. Shows the currently installed version of genovi.
 
 ### COGs:
-* `-cu`, `--cogs`_unclassified. Does not classify each coding sequence into Clusters of Orthologous Groups of proteins (COGs).
+* `-cu`, `--cogs`_unclassified. Do not classify each coding sequence into Clusters of Orthologous Groups of proteins (COGs).
+* `--cogs`, `COGS` To specify which COG categories include in the circular representation. For example 'ABJKLX'
 * `-b`, `--deepnog`_confidence_threshold. DeepNOG confidence threshold range \[0,1\] Default: 0. If provided, predictions below the threshold are discarded.
 
 ### Format:
-* `-a`, `--alignment`. When a `--status complete` is specified, this flag defines the alignment of each individual contig. Options: `center`, `top`, `bottom`, `A` (First on top), `<` (first to the left), `U` (Two on top, the rest below). By default this is defined by contig sizes.
+* `-a`, `--alignment`. When a `--status complete` is specified, this flag defines the alignment of each individual contig. Options: `center`, `top`, `bottom`, `A` (First on top), `<` (first to the left), `U` (Two on top, the rest below). By default, this is defined by contig sizes.
 * `--scale`. When using `--status complete`, whether to use a different scale format to ensure visibility. Options: `variable`, `linear`, `sqrt`. Default: `sqrt`.
 * `-k`, `--keep_temporary_files`. Keep temporary files.
+* `-r`, `-reuse_predictions`. If available, reuse DeepNog prediction result from the previous run. Useful only if --keep_temporary_files flag is enabled.
 * `-w`, `--window`. Window size (base pair) to assign a GC analysis. Default: `5000`.
-* `-v`, `--verbose`. Verbose or in console log messages activated.
+* `-v`, `--verbose`. Verbose or in-console log messages activated.
 
 ### Text:
-* `-c`, `--captions_not_included`.  Does not include captions in the figure.
+* `-c`, `--captions_not_included`.  Do not include captions in the figure.
 * `-cp`, `--captions_position`. Captions position. Options: `left`, `right`, `auto`.
-* `-t`, `--title`. Figure title. Use quotation marks
+* `-t`, `--title`. Figure title.
 * `--title_position`. Title position. Options: `center`, `top`, `bottom`.
 * `--italic_words`. How many title words should be written in italic. Default: `2`.
-* `--size`. Displays genome size of each independent circular representation.
+* `--size`. Displays the genome size of each independent circular representation.
+* `-te`, `--tracks_explain`. To include an additional text on each track.
 
 ### Colours:
-* `-cs`, `--color_scheme`. Prebuilt colour scheme to use for CDS, RNAs and GC analysis. Options: `neutral`, `blue`, `purple`, `soil`, `grayscale`, `velvet`, `pastel`, `ocean`, `wood`, `beach`, `desert`, `ice`, `island`, `forest`, `toxic`, `fire`, `spring`.
+* `-cs`, `--colour_scheme`. Prebuilt color scheme to use for CDS, RNAs, and GC analysis. Options: `strong`,`autumn`,`dawn`,`blossom`,`paradise`,`neutral`, `blue`, `purple`, `soil`, `grayscale`, `velvet`, `pastel`, `ocean`, `wood`, `beach`, `desert`, `ice`, `island`, `forest`, `toxic`, `fire`, `spring`.
 * `-bc`, `--background`. Background colour, in R, G, B format. Default: `transparent`.
-* `-fc`, `--font_color`. Font colour. Default: `black`.
-* `-pc`, `--CDS_positive_color`. Colour for positive CDSs, in R, G, B format. Default: `'180, 205, 222'`.
-* `-nc`, `--CDS_negative_color`. Colour for negative CDSs, in R, G, B format. Default: `'53, 176, 42'`.
-* `-tc`, `--tRNA_color`. Colour for tRNAs, in R, G, B format. Default: `'150, 5, 50'`.
-* `-rc`, `--rRNA_color`. Colour for rRNAs, in R, G, B format. Default: `'150, 150, 50'`.
+* `-fc`, `--font_colour`. Font color. Default: `black`.
+* `-pc`, `--CDS_positive_colour`. Colour for positive CDSs, in R, G, B format. Default: `'180, 205, 222'`.
+* `-nc`, `--CDS_negative_colour`. Colour for negative CDSs, in R, G, B format. Default: `'53, 176, 42'`.
+* `-tc`, `--tRNA_colour`. Colour for tRNAs, in R, G, B format. Default: `'150, 5, 50'`.
+* `-rc`, `--rRNA_colour`. Colour for rRNAs, in R, G, B format. Default: `'150, 150, 50'`.
 * `-cc`, `--GC_content_colour`. Colour for GC content, in R, G, B format. Default: `'23, 0, 115'`.
-* `-sc`, `--GC_skew_color`. Colour scheme for positive and negative GC skew. A pair of RGB colours. Default: `'140, 150, 198 - 158, 188, 218'`.
-* `-sl`, `--GC_skew_line_color`. Colour for GC skew line. Default: `black`.
+* `-sc`, `--GC_skew_colour`. Colour scheme for positive and negative GC skew. A pair of RGB colors. Default: `'140, 150, 198 - 158, 188, 218'`.
+* `-sl`, `--GC_skew_line_colour`. Colour for GC skew line. Default: `black`.
 
 ## Tutorials <a name="tuts"></a>
 
 ### Draft genome basic tutorial <a name="tut1"></a>
 
 ```
-genovi -i input_test/Corynebacterium_alimapuense_VA37.gbk -s draft -cs beach --cogs_unclassified
+genovi -i input_test/Corynebacterium_alimapuense_VA37.gbk -s draft -cs paradise --cogs_unclassified -bc white
 ```
 ![](https://github.com/robotoD/GenoVi/blob/main/output_test/Corynebacterium_alimapuense_VA37-no_cogs.svg)
 
-This command will render a basic genome representation in png and svg formats, using the `beach` colour scheme. All contigs from Corynebacterium alimapuense VA37’s genome are drawn in a single circle (default behaviour). From outside to inside, the contigs length (each contig alternatively depicted in black and white), positive and negative strand coding sequences (CDSs), respectively, GC content, and finally, GC skew are displayed.
+This command will render an essential genome representation in png and svg formats, using the `paradise` color scheme and white background. All contigs from Corynebacterium alimapuense VA37’s genome are drawn in a single circle (default behavior). From outside to inside, the contigs length (each contig alternatively depicted in black and white), positive and negative strand coding sequences (CDSs), respectively, GC content, and finally, GC skew are displayed.
 
 ### Complete genome tutorial <a name="tut2"></a>
 ```
-genovi -i input_test/Acinetobacter_radioresistens_DD78.gbff -cs ice -s complete --size
+genovi -i input_test/Acinetobacter_radioresistens_DD78.gbff -cs strong -s complete --size
 ```
 ![](https://github.com/robotoD/GenoVi/blob/main/output_test/Acinetobacter_radioresistens_DD78.svg)
 
@@ -121,13 +123,12 @@ Supplementary to the representations described above, the image includes two col
 
 ### Other options tutorial <a name="tut3"></a>
 ```
-genovi -i input_test/Acinetobacter_radioresistens_DD78.gbff -cs fire --scale linear --alignment “<” -l -s complete
+genovi -i input_test/Acinetobacter_radioresistens_DD78.gbff -cs paradise --scale linear --alignment '<' -s complete
 ```
 ![](https://github.com/robotoD/GenoVi/blob/main/output_test/fire_radioresistens.svg)
 
 By default, circles are scaled using a square root scale, so small plasmids are still visible. If a linear scale is needed, you may specify it explicitly with `--scale linear`.
-Circles order can be changed, putting them on a line or using more complex ordering like this one, where the chromosome is on the left side and plasmids are lined up on the right.
-Caption is hidden when adding `-l`.
+Circles' order can be changed, by putting them on a line or using more complex ordering like this one, where the chromosome is on the left side and plasmids are lined up on the right.
 
 ## Arguments <a name="args"></a>
 
@@ -135,21 +136,28 @@ Caption is hidden when adding `-l`.
 `-i, --input_file`. This mandatory argument specifies the path of the annotated genome file to be drawn. Accepted files are GenBank file format (.gbk and .gbff).
 
 ### Status <a name="stat"></a>
-`-s, --status`. Specify whether your genome is complete or draft. If `draft` is selected (default), then each contig is drawn in the same circular genome representation. If `complete` is selected, then GenoVi draws a different circle for each contig, generating several figures, one for each contig and a concatenated one. Below, the Paraburkholderia xenovorans’ genome is shown as a complete and draft genome.
+`-s, --status`. Specify whether your genome is complete or draft. If `draft` is selected (default), then each contig is drawn in the same circular genome representation. If `complete` is selected, then GenoVi draws a different circle for each contig, generating several figures, one for each contig and a concatenated one. Below, the Paraburkholderia xenovorans’ genome is shown as a complete and draft genome. The '-c' flag will not include the caption.
+
+```
+genovi -i input_test/P_xenovorans_LB400.gbff -cs autumn -s draft -c
+```
 
 ![](https://github.com/robotoD/GenoVi/blob/main/output_test/Paraburkholder_xenovorans_LB400-draft.png)
-<p align = "center">
+<p align = "A">
 Paraburkholderia xenovorans LB400 as a draft genome drawing
 </p>
 
+```
+genovi -i input_test/P_xenovorans_LB400.gbff -cs autumn -a A -s complete -c
+```
 
-![](https://github.com/robotoD/GenoVi/blob/main/output_test/Paraburkholder_xenovorans_LB400-complete.png)
+![](https://github.com/robotoD/GenoVi/blob/main/output_test/P_xenovorans_LB400-complete.png)
 <p align = "center">
-Paraburkholderia xenovorans LB400 as a complete genome drawing
+Paraburkholderia xenovorans LB400 as a complete genome drawing. '-a A' will set the largest scaffold on top, and the rest below.
 </p>
 
 ### Help <a name="help"></a>
-`-h`, `--help`. Displays help message.
+`-h`, `--help`. Displays the help message.
 
 ### Version <a name="version"></a>
 `--version`. Displays the current version of GenoVi.
@@ -158,7 +166,7 @@ Paraburkholderia xenovorans LB400 as a complete genome drawing
 `-o`, `--output_file`. Output file name. GenoVi generates the image in both vectorial (svg) and pixel (png) formats. This argument specifies the name of the image to create, and the directory name to include additional figures, if `--status complete` is defined. File extension should not be included as part of this argument.
 
 ### Cogs unclassified <a name="cogsu"></a> 
-`-cu`, `--cogs_unclassified`. By default, DeepNOG predicts Clusters of Orthologous Groups of proteins (COGs) of each coding sequence (CDS). Use this flag to specify you do not want CDSs to be classified into COGs. This will allow you to save time and run the program even if you don’t have DeepNOG installed in your machine.
+`-cu`, `--cogs_unclassified`. By default, DeepNOG predicts Clusters of Orthologous Groups of proteins (COGs) of each coding sequence (CDS). Use this flag to specify you do not want CDSs to be classified into COGs. This will allow you to save time and run the program even if you don’t have DeepNOG installed on your machine.
 
 ### Deepnog threshold <a name="deepnog"></a>
 `-b, --deepnog_confidence_threshold`. DeepNOG confidence threshold range \[0, 1\]. Predictions below the threshold are discarded. This is equivalent to DeepNOG's `infer -c/--confidence`_threshold argument.
@@ -168,21 +176,21 @@ Paraburkholderia xenovorans LB400 as a complete genome drawing
 
 | Character | COG    |
 | --------- | ------- |
-| D        | Cell cycle control, advision, chromosome partitioning |
+| D        | Cell cycle control, division, chromosome partitioning |
 | M        | Cell wall/membrane/envelope biogenesis               |
 | N        | Cell motility                                        |
-| O        | Post translational modification, protein turnover, chaperones |
+| O        | Post-translational modification, protein turnover, chaperones |
 | T        | Signal transduction mechanism |
-| U        | Intracellular trafficking, secretion and vesicular transport |
+| U        | Intracellular trafficking, secretion, and vesicular transport |
 | V        | Defense mechanism |
 | W        | Extracellular structures |
 | Y        | Nuclear structure |
 | Z        | Cytoskeleton |
 | A        | RNA processing and modification |
 | B        | Chromatin structure and dynamics |
-| J        | Translation, ribosomal structure and biogenesis |
+| J        | Translation, ribosomal structure, and biogenesis |
 | K        | Transcription |
-| L        | Replication, recombination and repair |
+| L        | Replication, recombination, and repair |
 | X        | Mobilome: prophages, transposons |
 | C        | Energy production and conversion |
 | E        | Amino acid transport and metabolism |
@@ -191,27 +199,38 @@ Paraburkholderia xenovorans LB400 as a complete genome drawing
 | H        | Coenzyme transport and metabolism |
 | I        | Lipid transport and metabolism |
 | P        | Inorganic ion transport and metabolism |
-| Q        | Secondary metabolites biosynthesis, transport and metabolism |
+| Q        | Secondary metabolites biosynthesis, transport, and metabolism |
 | R        | General function prediction only |
 | S        | Function unknown |
 
 There are also a few shortcuts available: ``cel-`` for ``DMNOTUVWYZ`` (cellular processes and signaling), ``inf-`` for ``ABJKLX`` (information storage and processing), ``met-`` for ``CEFGHIPQ`` (metabolism) and finally ``poo-`` for poorly characterized sequences.
 
+For instance, to draw the genome of *Rhodococcus* sp. H-CA8f, displaying only the metabolism-related COGs. This strain has a complete genome assembly, with one chromosome and one plasmid, therefore the -s complete flag should be used. If no color scheme is specified, genovi will use the strong color palette, which is colorblind-safe. 
+
+```
+genovi -i input_test/Rhodococcus_H-CA8f.gbff -s complete --cogs met-
+```
+
+![](https://github.com/robotoD/GenoVi/blob/main/output_test/Rhodococcus_H-CA8f_met.png)
+<p align = "center">
+*Rhodococcus* sp. H-CA8f as a complete genome drawing displaying only metabolism COG categories.
+</p>
+
 ### Alignment <a name="alig"></a> 
-`-a`, `--alignment`. When drawing a complete genome, circular representation of each contig can be aligned in three ways. `A`: First contig above and the rest below aligned horizontally. `<`: First contig left and the rest depicted on the right, aligned vertically. And `U`: First and second contig top and the rest below, aligned horizontally.
+`-a`, `--alignment`. When drawing a complete genome, the circular representation of each contig can be aligned in three ways. `A`: First contig above and the rest below aligned horizontally. `<`: The first contig left and the rest depicted on the right, aligned vertically. And `U`: First and second contig top and the rest below, aligned horizontally.
 
 ### Scale <a name="scale"></a> 
-`--scale`. When drawing a complete genome, the relative size of each circular representation can be determined in three ways. A linear scale depicts circular representations proportional to the size of each contig. If variable is chosen, each circular representation is depicted in a variable scale, shown in a rectangle indicating the scale (X times). Default case is `sqrt`, a square root scale.
+`--scale`. When drawing a complete genome, the relative size of each circular representation can be determined in three ways. A linear scale depicts circular representations proportional to the size of each contig. If variable is chosen, each circular representation is depicted in a variable scale, shown in a rectangle indicating the scale (X times). The default case is `sqrt`, a square root scale.
 
 ### Keep temporary files <a name="temp"></a> 
-`-k`, `--keep_temporary_files`. Multiple files will be generated within the user’s project folder and by default will be deleted upon completion. Specifying this argument stops deletion of the files. Generated files are:
+`-k`, `--keep_temporary_files`. Multiple files will be generated within the user’s project folder and by default will be deleted upon completion. Specifying this argument stops the deletion of the files. Generated files are:
 * **circos.conf:** Main CIRCOS configuration file.
-* **conf/colors_fonts_patterns.conf:** Imports several files from the Circos distribution in order to define colours, fonts and fill patterns.
+* **conf/colors_fonts_patterns.conf:** Imports several files from the Circos distribution in order to define colors, fonts, and fill patterns.
 * **conf/highlight.conf:** Defines ideogram highlights.
 * **conf/housekeeping.conf:** Defines system and debug parameters.
 * **conf/image.conf:** Imports generic Circos image configuration and background.
 * **conf/ticks.conf:** Defines tick mark formatting.
-* **temp/_bands.kar:** Contains band annotation positions of contigs and their colour.
+* **temp/_bands.kar:** Contains band annotation positions of contigs and their color.
 * **temp/_CDS_neg.txt:** Defines band annotation positions of negative-sense-strand coding sequences.
 * **temp/_CDS_pos.txt:** Defines band annotation positions of positive-sense-strand coding sequences.
 * **temp/gbk_converted.fna:** nucleotide fasta file converted from the original gbk.
@@ -221,9 +240,9 @@ There are also a few shortcuts available: ``cel-`` for ``DMNOTUVWYZ`` (cellular 
 * **temp/_rRNA_pos.txt:** Defines band annotation positions of positive-sense-strand ribosomal RNA sequences.
 * **temp/_tRNA_neg.txt:** Defines band annotation positions of negative-sense-strand transfer RNA sequences.
 * **temp/_tRNA_pos.txt:** Defines band annotation positions of positive-sense-strand transfer RNA sequences.
-* **temp/_prediction_deepnog.csv:** Generated only if COG prediction is enabled (default behaviour). Includes COG prediction and confidence for each coding sequence.
-* **temp/_CDS_pos_X.txt:** Generated if COG prediction is enabled, one file for each COG category, being “X” the corresponding letter. Defines band annotation positions of positive-sense-strand coding sequences of “X” COG category.
-* **temp/_CDS_neg_X.txt:** Generated if COG prediction is enabled, one file for each COG category, being “X” the corresponding letter. Defines band annotation positions of negative-sense-strand coding sequences of “X” COG category.
+* **temp/_prediction_deepnog.csv:** Generated only if COG prediction is enabled (default behavior). Includes COG prediction and confidence for each coding sequence.
+* **temp/_CDS_pos_X.txt:** Generated if COG prediction is enabled, one file for each COG category, “X” the corresponding letter. Defines band annotation positions of positive-sense-strand coding sequences of “X” COG category.
+* **temp/_CDS_neg_X.txt:** Generated if COG prediction is enabled, one file for each COG category, “X” the corresponding letter. Defines band annotation positions of negative-sense-strand coding sequences of “X” COG category.
 
 In the case of a complete genome, **tem** directory files will be generated for each contig and identified with the prefix **contig-X-**, with X being 1, 2, 3, etc.
 
@@ -234,7 +253,7 @@ In the case of a complete genome, **tem** directory files will be generated for 
 `-v`, `--verbose`. Displays additional information while executing GenoVi.
 
 ### Captions not included <a name="captions"></a>
-`-c`, `--captions_not_included`. By default, generated images include a caption with COGs and other colours. Use this flag to stop the program from including this caption.
+`-c`, `--captions_not_included`. By default, generated images include a caption with COGs and other colors. Use this flag to stop the program from including this caption.
 
 ### Captions position <a name="captpos"></a>
 `-cp`, `--captions_position`. Caption position. Options: `left`, `right` or `auto`. 
@@ -246,13 +265,28 @@ In the case of a complete genome, **tem** directory files will be generated for 
 `--title_position`. Title position in the figure. Options: `top`, `bottom`, or `center` of the image.
 
 ### Italic words <a name="ital"></a>
-`--italic_words`. If required, a number of words of the title could be written in italic. As the title is intended for organism specification, default is `2`. For example, if the title is “Paraburkholderia xenovorans LB400”, then “Paraburkholderia xenovorans” would be in italics, but “LB400” would not.
+`--italic_words`. If required, a number of words of the title could be written in italic. As the title is intended for organism specification, the default is `2`. For example, if the title is “Paraburkholderia xenovorans LB400”, then “Paraburkholderia xenovorans” would be in italics, but “LB400” would not.
 
 ### Size <a name="size"></a>
 `--size`. To display the genome size (in base pairs) of each circular representation.
 
+As an example, let's use the genome of *Streptomyces* sp. H-KF8 to insert a genome title and size. This genome is in a permanent-draft state. We are going to insert the name of the strain as the title with the -t flag, on top of the figure, using --title_position, and specify that only one word should be in italic with --italic-words. Additionally, the size of the genome will be displayed using --size.
+WARNING! The PNG version of the image may look odd because italic text transformation is not yet properly implemented.
+Please prefer using the svg version instead.
+
+```
+genovi -i input_test/Streptomyces_H-KF8.gbff -s draft -t 'Streptomyces sp. H-KF8' --title_position top --italic_words 1 --size
+```
+
+![](https://github.com/robotoD/GenoVi/blob/main/output_test/Streptomyces_H-KF8.svg)
+<p align = "center">
+*Streptomyces* sp. H-KF8 as a draft genome drawing displaying title and size.
+</p>
+
+
 ### Color scheme <a name="color"></a>
-`-cs`, `--color_scheme`. Prebuilt colour scheme to use. Available colour schemes include: `neutral`, `blue`, `purple`, `soil`, `grayscale`, `velvet`, `pastel`, `ocean`, `wood`, `beach`, `desert`, `ice`, `island`, `forest`, `toxic`, `fire`, `spring`. Colour of specific parts of the image can be modified individually, as `--background`, `--CDS_positive_color`, `--CDS_negative_color`, `--tRNA_color`, `--rRNA_color`, `--GC_content_color`, `--GC_skew_color`, and `--GC_skew_line_color`.
+`-cs`, `--color_scheme`. Prebuilt color scheme to use. Available color schemes include: 'strong`, `autumn`, `dawn`, `blossom`, `paradise`, `neutral`, `blue`, `purple`, `soil`, `grayscale`, `velvet`, `pastel`, `ocean`, `wood`, `beach`, `desert`, `ice`, `island`, `forest`, `toxic`, `fire`, `spring`. The Colour of specific parts of the image can be modified individually, as `--background`, `--CDS_positive_color`, `--CDS_negative_color`, `--tRNA_color`, `--rRNA_color`, `--GC_content_color`, `--GC_skew_color`, and `--GC_skew_line_color`. 
+By default, genovi uses the 'strong` color palette. 'strong`, `autumn`, `dawn`, `blossom`, and `paradise` color palettes, are all colorblind-safe.
 
 ![](https://github.com/robotoD/GenoVi/blob/main/Figures/Palettes.png)
 
@@ -282,10 +316,10 @@ Input:
 * Mac GC content (`--content_max`/`--max_GC_content`): Maximum GC content. Default `100`.
 * Min GC skew (`--skew_min`/`min_GC_skew`): Minimum GC skew. Default `-1`.
 * Max GC skew (`--skew_max`/`--max_GC_skew`): Maximum GC skew. Default `1`.
-* GC content colour (`-cc`/`--GC_content_color`): GC content colour. Default: `'23, 0, 115'`.
-* GC skew colour (`-sc`/`--GC_skew_color`)
-* CDS positive colour (`-pc`/`--CDS_positive_color`): Positive CDSs colour.
-* CDS negative colour (`-pc`/`--CDS_negative_color`): Negative CDSs colour.
+* GC content color (`-cc`/`--GC_content_color`): GC content color. Default: `'23, 0, 115'`.
+* GC skew color (`-sc`/`--GC_skew_color`)
+* CDS positive color (`-pc`/`--CDS_positive_color`): Positive CDSs color.
+* CDS negative color (`-pc`/`--CDS_negative_color`): Negative CDSs color.
 
 ### GC_analysis.py
 Calculates GC percentage and GC skew of the genomic sequence, and writes them down to files.
@@ -293,8 +327,8 @@ Calculates GC percentage and GC skew of the genomic sequence, and writes them do
 Input:
 * Input file (`-i`/`--input_file`): FASTA input file path.
 * Window size (`-w`/`--window_size`): Number of base pairs where the GC percentage is calculated for.
-* Shift increment (`-s`/`--shift`): Shift increment. By default it is `-1`.
-* Output file (`-o`/`--output_file`): Output file path. Default matches input file path.
+* Shift increment (`-s`/`--shift`): Shift increment. By default, it is `-1`.
+* Output file (`-o`/`--output_file`): Output file path. The default matches input file path.
 * Ignore trailing (`-ot`/`--omit_tail`): Trailing sequence will be omitted. Default retains leftover sequence.
 
 ### genbank2faa.py
@@ -304,20 +338,20 @@ Transforms GenBank flat files into protein fasta format files. The output has th
 Transforms GenBank flat files into nucleotide fasta format files. The output has the same name as the original file.
 
 ### mergeImages.py
-Generates a .svg file with all scaled genome visualisations. 
+Generates a .svg file with all scaled genome visualizations. 
 
-Input: List of dictionaries that includes filenames and each image desired size. e.g.  \[\{"fileName": "img1.svg", "size": 30000\}, \{"fileName": "img2.svg", "size": 10000\}\].
+Input: List of dictionaries that includes filenames and each image's desired size. e.g.  \[\{"fileName": "img1.svg", "size": 30000\}, \{"fileName": "img2.svg", "size": 10000\}\].
 
 
 ### addText.py
-Adds title and contig size to the visualisation, and allows to modify the legend colour.
+Adds title and contig size to the visualization, and allows to modify the legend color.
 
 ### colors.py
-Parses colour schemes.
+Parses color schemes.
 
 ## Output <a name="outputfiles"></a>
 
-Resulting images are saved in a folder called **\[name\]** as **\[name\].svg** and **\[name\].png** (name being specified with `output_file` argument or, by default, circos. In case of a complete genome, individual contig image files are stored in a **\[name\]** subdirectory as **\[name\]-contig_\[i\].png** with i in \[1, the number of circles\].
+Resulting images are saved in a folder called **\[name\]** as **\[name\].svg** and **\[name\].png** (the name being specified with `output_file` argument or, by default, circos. In the case of a complete genome, individual contig image files are stored in a **\[name\]** subdirectory as **\[name\]-contig_\[i\].png** with i in \[1, the number of circles\].
 
 Besides images, if `-k` or `--keep_temporary_files` was called, files described in [user guide arguments](https://github.com/robotoD/GenoVi/wiki/User-guide#keep-temporary-files-) will also be stored. 
 
