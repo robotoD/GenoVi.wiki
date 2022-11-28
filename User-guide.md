@@ -144,7 +144,7 @@ genovi -i input_test/P_xenovorans_LB400.gbff -cs autumn -s draft -c
 
 ![](https://github.com/robotoD/GenoVi/blob/main/output_test/Paraburkholder_xenovorans_LB400-draft.png)
 <p align = "A">
-Paraburkholderia xenovorans LB400 as a draft genome drawing
+_Paraburkholderia xenovorans_ LB400 as a draft genome drawing
 </p>
 
 ```
