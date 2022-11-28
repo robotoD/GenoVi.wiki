@@ -285,7 +285,7 @@ Streptomyces sp. H-KF8 as a draft genome drawing displaying title and size.
 
 
 ### Color scheme <a name="color"></a>
-`-cs`, `--color_scheme`. Prebuilt color scheme to use. Available color schemes include: 'strong`, `autumn`, `dawn`, `blossom`, `paradise`, `neutral`, `blue`, `purple`, `soil`, `grayscale`, `velvet`, `pastel`, `ocean`, `wood`, `beach`, `desert`, `ice`, `island`, `forest`, `toxic`, `fire`, `spring`. The Colour of specific parts of the image can be modified individually, as `--background`, `--CDS_positive_color`, `--CDS_negative_color`, `--tRNA_color`, `--rRNA_color`, `--GC_content_color`, `--GC_skew_color`, and `--GC_skew_line_color`. 
+`-cs`, `--color_scheme`. Prebuilt color scheme to use. Available color schemes include: `strong`, `autumn`, `dawn`, `blossom`, `paradise`, `neutral`, `blue`, `purple`, `soil`, `grayscale`, `velvet`, `pastel`, `ocean`, `wood`, `beach`, `desert`, `ice`, `island`, `forest`, `toxic`, `fire`, `spring`. The Colour of specific parts of the image can be modified individually, as `--background`, `--CDS_positive_color`, `--CDS_negative_color`, `--tRNA_color`, `--rRNA_color`, `--GC_content_color`, `--GC_skew_color`, and `--GC_skew_line_color`. 
 By default, genovi uses the 'strong` color palette. 'strong`, `autumn`, `dawn`, `blossom`, and `paradise` color palettes, are all colorblind-safe.
 
 ![](https://github.com/robotoD/GenoVi/blob/main/Figures/Palettes.png)
