@@ -144,7 +144,7 @@ genovi -i input_test/P_xenovorans_LB400.gbff -cs autumn -s draft -c
 
 ![](https://github.com/robotoD/GenoVi/blob/main/output_test/Paraburkholder_xenovorans_LB400-draft.png)
 <p align = "A">
-_Paraburkholderia xenovorans_ LB400 as a draft genome drawing
+Paraburkholderia xenovorans LB400 as a draft genome drawing
 </p>
 
 ```
@@ -213,7 +213,7 @@ genovi -i input_test/Rhodococcus_H-CA8f.gbff -s complete --cogs met-
 
 ![](https://github.com/robotoD/GenoVi/blob/main/output_test/Rhodococcus_H-CA8f_met.png)
 <p align = "center">
-*Rhodococcus* sp. H-CA8f as a complete genome drawing displaying only metabolism COG categories.
+Rhodococcus sp. H-CA8f as a complete genome drawing displaying only metabolism COG categories.
 </p>
 
 ### Alignment <a name="alig"></a> 
@@ -280,7 +280,7 @@ genovi -i input_test/Streptomyces_H-KF8.gbff -s draft -t 'Streptomyces sp. H-KF8
 
 ![](https://github.com/robotoD/GenoVi/blob/main/output_test/Streptomyces_H-KF8.svg)
 <p align = "center">
-*Streptomyces* sp. H-KF8 as a draft genome drawing displaying title and size.
+Streptomyces sp. H-KF8 as a draft genome drawing displaying title and size.
 </p>
 
 
