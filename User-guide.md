@@ -284,18 +284,17 @@ Streptomyces sp. H-KF8 as a draft genome drawing displaying title and size.
 </p>
 
 ### Tracks <a name="tracks"></a>
-`-te`. Includes captions for each track within the ideogram. 
+`-te`. Adds a space break in the circular representation, including captions for each track within the ideogram. 
 
 Using the genome of the strain Alcaligenes aquatilis QD168 as an example. This genome is a complete assembly consisting of a unique chromosome, therefore whether the flag `-s draft` or `-s complete` is irrelevant. We will add the -te flag to add space in the ideogram, including captions of each feature. Additionally, we will use the "blossom" color palette.
 
 ```
 genovi -i input_test/Alcaligenes_aquatilis_QD168.gbff -s complete -te -cs blossom
-
 ```
 
 ![](https://github.com/robotoD/GenoVi/blob/main/output_test/A_aquatilis_QD168.svg)
 <p align = "center">
-Streptomyces sp. H-KF8 as a draft genome drawing displaying title and size.
+A. aquatilis QD168
 </p>
 
 
