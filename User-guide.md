@@ -133,7 +133,7 @@ Circles' order can be changed, by putting them on a line or using more complex o
 ## Arguments <a name="args"></a>
 
 ### Input file <a name="input"></a>
-`-i, --input_file`. This mandatory argument specifies the path of the annotated genome file to be drawn. Accepted files are GenBank file format (.gbk and .gbff).
+`-i, --input_file`. This mandatory argument specifies the path of the annotated genome file to be drawn. Accepted files are GenBank file format (.gbk and .gbff) and they might be gzipped (.gz or .z). Also, if a directory is specified, all of the supported files inside of it will be drawn, summary tables will be generated and, in case ``--status draft`` is specified, an additional image will be created including all of the assemblies (useful for comparative analysis).
 
 ### Status <a name="stat"></a>
 `-s, --status`. Specify whether your genome is complete or draft. If `draft` is selected (default), then each contig is drawn in the same circular genome representation. If `complete` is selected, then GenoVi draws a different circle for each contig, generating several figures, one for each contig and a concatenated one. Below, the Paraburkholderia xenovorans’ genome is shown as a complete and draft genome. The '-c' flag will not include the caption.
