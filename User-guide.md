@@ -224,7 +224,7 @@ genovi -i input_test/Rhodococcus_H-CA8f.gbff -s complete --cogs QX
 
 ![](https://github.com/robotoD/GenoVi/blob/main/output_test/Rhodococcus_H-CA8f_QX.png)
 <p align = "center">
-Rhodococcus sp. H-CA8f as a complete genome drawing displaying only metabolism COG categories.
+Rhodococcus sp. H-CA8f as a complete genome drawing displaying only X and Q COG categories.
 </p>
 
 Additionally, there is an option to only display the top X number of COGs classification categories using ``--cogs`` flag. For example, displaying only the top 5 COGs categories.
@@ -235,7 +235,7 @@ genovi -i input_test/Rhodococcus_H-CA8f.gbff -s complete --cogs 5
 
 ![](https://github.com/robotoD/GenoVi/blob/main/output_test/Rhodococcus_H-CA8f_top5.png)
 <p align = "center">
-Rhodococcus sp. H-CA8f as a complete genome drawing displaying only metabolism COG categories.
+Rhodococcus sp. H-CA8f as a complete genome drawing displaying only top 5 COG categories.
 </p>
 
 ### Alignment <a name="alig"></a> 
