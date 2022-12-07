@@ -216,6 +216,28 @@ genovi -i input_test/Rhodococcus_H-CA8f.gbff -s complete --cogs met-
 Rhodococcus sp. H-CA8f as a complete genome drawing displaying only metabolism COG categories.
 </p>
 
+There is an option to only draw specific COGs categories using the ``--cogs`` flag. For example, displaying only the Q and X categories.
+
+```
+genovi -i input_test/Rhodococcus_H-CA8f.gbff -s complete --cogs QX
+```
+
+![](https://github.com/robotoD/GenoVi/blob/main/output_test/Rhodococcus_H-CA8f_QX.png)
+<p align = "center">
+Rhodococcus sp. H-CA8f as a complete genome drawing displaying only metabolism COG categories.
+</p>
+
+Additionally, there is an option to only display the top X number of COGs classification categories using ``--cogs`` flag. For example, displaying only the top 5 COGs categories.
+
+```
+genovi -i input_test/Rhodococcus_H-CA8f.gbff -s complete --cogs 5
+```
+
+![](https://github.com/robotoD/GenoVi/blob/main/output_test/Rhodococcus_H-CA8f_top5.png)
+<p align = "center">
+Rhodococcus sp. H-CA8f as a complete genome drawing displaying only metabolism COG categories.
+</p>
+
 ### Alignment <a name="alig"></a> 
 `-a`, `--alignment`. When drawing a complete genome, the circular representation of each contig can be aligned in three ways. `A`: First contig above and the rest below aligned horizontally. `<`: The first contig left and the rest depicted on the right, aligned vertically. And `U`: First and second contig top and the rest below, aligned horizontally.
 
