@@ -119,6 +119,17 @@ genovi -i input_test/Acinetobacter_radioresistens_DD78.gbff -cs strong -s comple
 
 This command renders an image separating each scaffold as an independent chromosome or plasmid showing its size in the middle. Additional image files are generated for each chromosome or plasmid, as **1.png** and **1.svg**, **2.png** and **2.svg**, and so on.
 
+### Multiple Genome tutorial <a name="tut2"></a>
+
+There is an additional option to render multiple genomes at once using a folder as an input. All genomes will be drawn either draft or complete. To differentiate each ideogram, the `--title 'filename'` will be used, so each filename will be displayed as the title of each circular representation. As an output, one folder with a circular representation, general statistics, and COGs information will be delivered, for each file. Additionally, there will be a joined figure and general and COGs information table.
+
+```
+genovi -i input_test/Brevibacterium_Genomes -cs blossom -s draft --title 'filename'
+```
+![](https://github.com/robotoD/GenoVi/blob/main/output_test/Brevibacterium_genomes.svg)
+
+This command renders an image separating each scaffold as an independent chromosome or plasmid showing its size in the middle. Additional image files are generated for each chromosome or plasmid, as **1.png** and **1.svg**, **2.png** and **2.svg**, and so on.
+
 Supplementary to the representations described above, the image includes two colored circumferences showing a DeepNOG COG classification of each CDS.
 
 ### Other options tutorial <a name="tut3"></a>
