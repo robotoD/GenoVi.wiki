@@ -128,9 +128,6 @@ genovi -i input_test/Brevibacterium_Genomes -cs blossom -s draft --title 'filena
 ```
 ![](https://github.com/robotoD/GenoVi/blob/main/output_test/Brevibacterium_genomes.svg)
 
-This command renders an image separating each scaffold as an independent chromosome or plasmid showing its size in the middle. Additional image files are generated for each chromosome or plasmid, as **1.png** and **1.svg**, **2.png** and **2.svg**, and so on.
-
-Supplementary to the representations described above, the image includes two colored circumferences showing a DeepNOG COG classification of each CDS.
 
 ### Other options tutorial <a name="tut3"></a>
 ```
