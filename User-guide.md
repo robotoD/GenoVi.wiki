@@ -67,9 +67,9 @@ genovi [-h] [options ..] -i input_file -s status
 * `--version`. Shows the currently installed version of genovi.
 
 ### COGs:
-* `-cu`, `--cogs`_unclassified. Do not classify each coding sequence into Clusters of Orthologous Groups of proteins (COGs).
-* `--cogs`, `COGS` To specify which COG categories include in the circular representation. For example 'ABJKLX'
-* `-b`, `--deepnog`_confidence_threshold. DeepNOG confidence threshold range \[0,1\] Default: 0. If provided, predictions below the threshold are discarded.
+* `-cu`, `--cogs_unclassified`. Do not classify each coding sequence into Clusters of Orthologous Groups of proteins (COGs).
+* `--cogs`, `COGS` To specify which COG categories include in the circular representation. For example 'CEFGHIPQ' or 'MET-' for all Metabolism-realted COGs
+* `-b`, `--deepnog_confidence_threshold`. DeepNOG confidence threshold range \[0,1\] Default: 0. If provided, predictions below the threshold are discarded.
 
 ### Format:
 * `-a`, `--alignment`. When a `--status complete` is specified, this flag defines the alignment of each individual contig. Options: `center`, `top`, `bottom`, `A` (First on top), `<` (first to the left), `U` (Two on top, the rest below). By default, this is defined by contig sizes.
@@ -81,24 +81,24 @@ genovi [-h] [options ..] -i input_file -s status
 
 ### Text:
 * `-c`, `--captions_not_included`.  Do not include captions in the figure.
-* `-cp`, `--captions_position`. Captions position. Options: `left`, `right`, `auto`.
+* `-cp`, `--captions_position`. Captions position. Options: `top`, `bottom`, `bottom-right`.
 * `-t`, `--title`. Figure title.
 * `--title_position`. Title position. Options: `center`, `top`, `bottom`.
-* `--italic_words`. How many title words should be written in italic. Default: `2`.
+* `--italic_words`. How many title words should be written in italic. Default: `0`.
 * `--size`. Displays the genome size of each independent circular representation.
-* `-te`, `--tracks_explain`. To include an additional text on each track.
+* `-te`, `--tracks_explain`. To include an additional text on each track, explaining their meaning.
 
 ### Colours:
 * `-cs`, `--colour_scheme`. Prebuilt color scheme to use for CDS, RNAs, and GC analysis. Options: `strong`,`autumn`,`dawn`,`blossom`,`paradise`,`neutral`, `blue`, `purple`, `soil`, `grayscale`, `velvet`, `pastel`, `ocean`, `wood`, `beach`, `desert`, `ice`, `island`, `forest`, `toxic`, `fire`, `spring`.
-* `-bc`, `--background`. Background colour, in R, G, B format. Default: `transparent`.
-* `-fc`, `--font_colour`. Font color. Default: `black`.
-* `-pc`, `--CDS_positive_colour`. Colour for positive CDSs, in R, G, B format. Default: `'180, 205, 222'`.
-* `-nc`, `--CDS_negative_colour`. Colour for negative CDSs, in R, G, B format. Default: `'53, 176, 42'`.
-* `-tc`, `--tRNA_colour`. Colour for tRNAs, in R, G, B format. Default: `'150, 5, 50'`.
-* `-rc`, `--rRNA_colour`. Colour for rRNAs, in R, G, B format. Default: `'150, 150, 50'`.
-* `-cc`, `--GC_content_colour`. Colour for GC content, in R, G, B format. Default: `'23, 0, 115'`.
-* `-sc`, `--GC_skew_colour`. Colour scheme for positive and negative GC skew. A pair of RGB colors. Default: `'140, 150, 198 - 158, 188, 218'`.
-* `-sl`, `--GC_skew_line_colour`. Colour for GC skew line. Default: `black`.
+* `-bc`, `--background`. Background colour, in `R, G, B` format. By default, it has no background.
+* `-fc`, `--font_colour`. Font color. Default: `'0, 0, 0'`.
+* `-pc`, `--CDS_positive_colour`. Colour for positive CDSs, in R, G, B format. Default is defined by colour scheme.
+* `-nc`, `--CDS_negative_colour`. Colour for negative CDSs, in R, G, B format. Default is defined by colour scheme.
+* `-tc`, `--tRNA_colour`. Colour for tRNAs, in R, G, B format. Default is defined by colour scheme.
+* `-rc`, `--rRNA_colour`. Colour for rRNAs, in R, G, B format. Default is defined by colour scheme.
+* `-cc`, `--GC_content_colour`. Colour for GC content, in R, G, B format. Default is defined by colour scheme.
+* `-sc`, `--GC_skew_colour`. Colour scheme for positive and negative GC skew. A pair of RGB colors. Default is defined by colour scheme.
+* `-sl`, `--GC_skew_line_colour`. Colour for GC skew line. Default is defined by colour scheme.
 
 ## Tutorials <a name="tuts"></a>
 
@@ -121,7 +121,7 @@ This command renders an image separating each scaffold as an independent chromos
 
 ### Multiple Genome tutorial <a name="tut2"></a>
 
-There is an additional option to render multiple genomes at once using a folder as an input. All genomes will be drawn either draft or complete. To differentiate each ideogram, the `--title 'filename'` will be used, so each filename will be displayed as the title of each circular representation. As an output, one folder with a circular representation, general statistics, and COGs information will be delivered, for each file. Additionally, there will be a joined figure and general and COGs information table.
+There is an additional option to render multiple genomes at once using a folder as an input. All genomes will be drawn either draft or complete. To differentiate each ideogram, the `--title 'filename'` can be used, for each filename to be displayed as the title of each circular representation. As an output, one folder with a circular representation, general statistics, and COGs information will be delivered, for each file. Additionally, there will be a joined figure and general and COGs information table.
 
 ```
 genovi -i input_test/Brevibacterium_Genomes -cs blossom -s draft --title 'filename'
@@ -135,7 +135,7 @@ genovi -i input_test/Acinetobacter_radioresistens_DD78.gbff -cs paradise --scale
 ```
 ![](https://github.com/robotoD/GenoVi/blob/main/output_test/fire_radioresistens.svg)
 
-By default, circles are scaled using a square root scale, so small plasmids are still visible. If a linear scale is needed, you may specify it explicitly with `--scale linear`.
+By default, circles are scaled using a square root scale, so small plasmids are still visible. That means the area of each circle is proportional to the replicon's length. If a linear scale is needed, you may specify it explicitly with `--scale linear`.
 Circles' order can be changed, by putting them on a line or using more complex ordering like this one, where the chromosome is on the left side and plasmids are lined up on the right.
 
 ## Arguments <a name="args"></a>
@@ -329,8 +329,8 @@ A. aquatilis QD168
 
 
 ### Color scheme <a name="color"></a>
-`-cs`, `--color_scheme`. Prebuilt color scheme to use. Available color schemes include: `strong`, `autumn`, `dawn`, `blossom`, `paradise`, `neutral`, `blue`, `purple`, `soil`, `grayscale`, `velvet`, `pastel`, `ocean`, `wood`, `beach`, `desert`, `ice`, `island`, `forest`, `toxic`, `fire`, `spring`. The Colour of specific parts of the image can be modified individually, as `--background`, `--CDS_positive_color`, `--CDS_negative_color`, `--tRNA_color`, `--rRNA_color`, `--GC_content_color`, `--GC_skew_color`, and `--GC_skew_line_color`. 
-By default, genovi uses the 'strong` color palette. 'strong`, `autumn`, `dawn`, `blossom`, and `paradise` color palettes, are all colorblind-safe.
+`-cs`, `--color_scheme`. Prebuilt color scheme to use. Available color schemes include: `strong`, `autumn`, `dawn`, `blossom`, `paradise`, `neutral`, `blue`, `purple`, `soil`, `grayscale`, `velvet`, `pastel`, `ocean`, `wood`, `beach`, `desert`, `ice`, `island`, `forest`, `toxic`, `fire`, `spring`. The Colour of specific parts of the image can be modified individually, as `--background`, `--CDS_positive_color`, `--CDS_negative_color`, `--tRNA_color`, `--rRNA_color`, `--GC_content_color`, `--GC_skew_color`, and `--GC_skew_line_color`, using a `R, G, B` format.
+By default, genovi uses the 'strong` color palette. 'strong`, `autumn`, `dawn`, `blossom`, and `paradise` color palettes, are all colorblind-safe (based on [Okabe & Ito works](https://jfly.uni-koeln.de/color/) and [ColorBrewer](https://colorbrewer2.org/)).
 
 ![](https://github.com/robotoD/GenoVi/blob/main/Figures/Palettes.png)
 
@@ -384,7 +384,7 @@ Transforms GenBank flat files into nucleotide fasta format files. The output has
 ### mergeImages.py
 Generates a .svg file with all scaled genome visualizations. 
 
-Input: List of dictionaries that includes filenames and each image's desired size. e.g.  \[\{"fileName": "img1.svg", "size": 30000\}, \{"fileName": "img2.svg", "size": 10000\}\].
+Input: List of dictionaries that includes filenames and each image's desired size. e.g.  `\[\{"fileName": "img1.svg", "size": 30000\}, \{"fileName": "img2.svg", "size": 10000\}\]`.
 
 
 ### addText.py
