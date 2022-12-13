@@ -412,12 +412,12 @@ Heatmap displaying COG categories of each replicon of Paraburkholderia xenovoran
 </p>
 
 ## Publication <a name="pub"></a>
-Cumsille et al., 2022
+Cumsille et al., 202x
 
 ## Acknowledgments <a name="ack"></a>
 
 
 ## Citation and License
 
-GenoVi is under a BY-NC-SA Creative Commons License, Please cite. Cumsille et al., 2022.
+GenoVi is under a BY-NC-SA Creative Commons License, Please cite. Cumsille et al., 202x (Under revision)
 You may remix, tweak, and build upon this work even for commercial purposes, as long as you credit this work and license your new creations under identical terms. 
