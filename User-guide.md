@@ -399,10 +399,17 @@ Resulting images are saved in a folder called **\[name\]** as **\[name\].svg** a
 
 Besides images, if `-k` or `--keep_temporary_files` was called, files described in [user guide arguments](https://github.com/robotoD/GenoVi/wiki/User-guide#keep-temporary-files-) will also be stored. 
 
-Three additional files are stored in **\[name\]** folder: a histogram displaying COG categories named **\[name\]_COG_histogram.png**; a file with the COG classification of each replicon named **\[name\]_COG_Classification.csv**; and a csv file named **\[name\]_Gral_Stats.csv** displaying general information of each replicon, including size, GC content, number of CDS, tRNA and rRNA.
+Four additional files are stored in **\[name\]** folder: a histogram displaying COG categories named **\[name\]_COG_histogram.png**; a file with the COG classification of each replicon named **\[name\]_COG_Classification.csv**; a csv file named **\[name\]_Gral_Stats.csv** displaying general information of each replicon, including size, GC content, number of CDS, tRNA and rRNA; and a heatmap displaying the distribution of COGs within each replicon **\[name\]_COG_Classification.csv_percentage**
 
 ![](https://github.com/robotoD/GenoVi/blob/main/Figures/VA37_COG_Histogram.png)
+<p align = "center">
+Histogram of COG categories
+</p>
 
+![](https://github.com/robotoD/GenoVi/blob/main/Figures/P_xenovorans_LB400_COG_Heatmap.png)
+<p align = "center">
+Heatmap displaying COG categories of each replicon of Paraburkholderia xenovorans LB400
+</p>
 
 ## Publication <a name="pub"></a>
 Cumsille et al., 2022
