@@ -213,7 +213,7 @@ Paraburkholderia xenovorans LB400 as a complete genome drawing. '-a A' will set 
 
 There are also a few shortcuts available: ``cel-`` for ``DMNOTUVWYZ`` (cellular processes and signaling), ``inf-`` for ``ABJKLX`` (information storage and processing), ``met-`` for ``CEFGHIPQ`` (metabolism) and finally ``poo-`` for poorly characterized sequences.
 
-For instance, to draw the genome of *Rhodococcus* sp. H-CA8f, displaying only the metabolism-related COGs. This strain has a complete genome assembly, with one chromosome and one plasmid, therefore the -s complete flag should be used. If no color scheme is specified, genovi will use the strong color palette, which is colorblind-safe. 
+For instance, to draw the genome of *Rhodococcus* sp. H-CA8f, displaying only the metabolism-related COGs. This strain has a complete genome assembly, with one chromosome and one plasmid, therefore the -s complete flag should be used. If no color scheme is specified, genovi will use the 'strong' color palette, which is colorblind-safe. 
 
 ```
 genovi -i input_test/Rhodococcus_H-CA8f.gbff -s complete --cogs met-
@@ -327,6 +327,18 @@ genovi -i input_test/Alcaligenes_aquatilis_QD168.gbff -s complete -te -cs blosso
 A. aquatilis QD168
 </p>
 
+## Archaea dataset example
+GenoVi also works with archaeal genomes. Using the genome of the strain Sulfolobus acidocaldarius DG1, we will represent its genome with the autumn color scheme, and use the -te flag to add space in the ideogram explaining each track.
+
+```
+genovi -i input_test/Sulfolobus_acidocaldarius_DG1.gbff -s complete -bc white-cs autumn -te --size
+
+```
+
+![](https://github.com/robotoD/GenoVi/blob/main/output_test/Sulfolobus_acidocaldarius_DG1.svg)
+<p align = "center">
+A. aquatilis QD168
+</p>
 
 ### Color scheme <a name="color"></a>
 `-cs`, `--color_scheme`. Prebuilt color scheme to use. Available color schemes include: `strong`, `autumn`, `dawn`, `blossom`, `paradise`, `neutral`, `blue`, `purple`, `soil`, `grayscale`, `velvet`, `pastel`, `ocean`, `wood`, `beach`, `desert`, `ice`, `island`, `forest`, `toxic`, `fire`, `spring`. The Colour of specific parts of the image can be modified individually, as `--background`, `--CDS_positive_color`, `--CDS_negative_color`, `--tRNA_color`, `--rRNA_color`, `--GC_content_color`, `--GC_skew_color`, and `--GC_skew_line_color`, using a `R, G, B` format.
@@ -401,7 +413,7 @@ Besides images, if `-k` or `--keep_temporary_files` was called, files described 
 
 Four additional files are stored in **\[name\]** folder: a histogram displaying COG categories named **\[name\]_COG_histogram.png**; a file with the COG classification of each replicon named **\[name\]_COG_Classification.csv**; a csv file named **\[name\]_Gral_Stats.csv** displaying general information of each replicon, including size, GC content, number of CDS, tRNA and rRNA; and a heatmap displaying the distribution of COGs within each replicon **\[name\]_COG_Classification.csv_percentage**
 
-![](https://github.com/robotoD/GenoVi/blob/main/Figures/VA37_COG_Histogram.png)
+![](https://github.com/robotoD/GenoVi/blob/main/Figures/H-CA8f_COG_Histogram.png)
 <p align = "center">
 Histogram of COG categories
 </p>
