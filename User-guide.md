@@ -337,7 +337,7 @@ genovi -i input_test/Sulfolobus_acidocaldarius_DG1.gbff -s complete -bc white-cs
 
 ![](https://github.com/robotoD/GenoVi/blob/main/output_test/Sulfolobus_acidocaldarius_DG1.svg)
 <p align = "center">
-A. aquatilis QD168
+Sulfolobus acidocaldarius DG1
 </p>
 
 ### Color scheme <a name="color"></a>
@@ -424,7 +424,7 @@ Heatmap displaying COG categories of each replicon of Paraburkholderia xenovoran
 </p>
 
 ## Publication <a name="pub"></a>
-Cumsille et al., 202x
+Cumsille et al., 2023
 
 ## Acknowledgments <a name="ack"></a>
 
