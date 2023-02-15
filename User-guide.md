@@ -1,4 +1,4 @@
-# <h1 align="center" id="heading">GenoVi: Genome Visualiser Software</h1>
+# <h1 align="center" id="heading">GenoVi: Genome Visualizer Software</h1>
 
 ## Description <a name="descr"></a>
 
