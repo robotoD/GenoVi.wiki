@@ -109,7 +109,7 @@ genovi -i input_test/Corynebacterium_alimapuense_VA37.gbk -s draft -cs paradise 
 ```
 ![](https://github.com/robotoD/GenoVi/blob/main/output_test/Corynebacterium_alimapuense_VA37-no_cogs.svg)
 
-This command will render an essential genome representation in png and svg formats, using the `paradise` color scheme and white background. All contigs from Corynebacterium alimapuense VA37’s genome are drawn in a single circle (default behavior). From outside to inside, the contigs length (each contig alternatively depicted in black and white), positive and negative strand coding sequences (CDSs), respectively, GC content, and finally, GC skew are displayed.
+This command will render an essential genome representation in png and svg formats, using the `paradise` color scheme and white background. All contigs from *Corynebacterium alimapuense* VA37’s genome are drawn in a single circle (default behavior). From outside to inside, the contigs length (each contig alternatively depicted in black and white), positive and negative strand coding sequences (CDSs), respectively, GC content, and finally, GC skew are displayed.
 
 ### Complete genome tutorial <a name="tut2"></a>
 ```
@@ -121,7 +121,7 @@ This command renders an image separating each scaffold as an independent chromos
 
 ### Multiple Genome tutorial <a name="tut2"></a>
 
-There is an additional option to render multiple genomes at once using a folder as an input. All genomes will be drawn either draft or complete. To differentiate each ideogram, the `--title 'filename'` can be used, for each filename to be displayed as the title of each circular representation. As an output, one folder with a circular representation, general statistics, and COGs information will be delivered, for each file. Additionally, there will be a joined figure and general and COGs information table.
+There is an additional option to render multiple genomes at once using a directory as an input. All genomes will be drawn either as draft or complete as stated by the user with the status argument `-s`. To differentiate each ideogram, the `--title 'filename'` can be used, for each filename to be displayed as the title of each circular representation. As an output, a folder with a circular representation, general statistics, and COGs information will be delivered, for each file. Additionally, a scaled joined figure of all the circular representations will be delivered, including output tables summarizing the general statistics, COG identification and COG frequency of every genome analyzed into one file.
 
 ```
 genovi -i input_test/Brevibacterium_Genomes -cs blossom -s draft --title 'filename'
@@ -151,8 +151,8 @@ genovi -i input_test/P_xenovorans_LB400.gbff -cs autumn -s draft -c
 ```
 
 ![](https://github.com/robotoD/GenoVi/blob/main/output_test/Paraburkholder_xenovorans_LB400-draft.png)
-<p align = "A">
-Paraburkholderia xenovorans LB400 as a draft genome drawing
+<p align = "center">
+<i>Paraburkholderia xenovorans</i> LB400 as a draft genome drawing
 </p>
 
 ```
@@ -161,7 +161,7 @@ genovi -i input_test/P_xenovorans_LB400.gbff -cs autumn -a A -s complete -c
 
 ![](https://github.com/robotoD/GenoVi/blob/main/output_test/P_xenovorans_LB400-complete.png)
 <p align = "center">
-Paraburkholderia xenovorans LB400 as a complete genome drawing. '-a A' will set the largest scaffold on top, and the rest below.
+<i>Paraburkholderia xenovorans</i> LB400 as a complete genome drawing. '-a A' will set the largest scaffold on top, and the rest below.
 </p>
 
 ### Help <a name="help"></a>
@@ -221,7 +221,7 @@ genovi -i input_test/Rhodococcus_H-CA8f.gbff -s complete --cogs met-
 
 ![](https://github.com/robotoD/GenoVi/blob/main/output_test/Rhodococcus_H-CA8f_met.png)
 <p align = "center">
-Rhodococcus sp. H-CA8f as a complete genome drawing displaying only metabolism COG categories.
+<i>Rhodococcus</i> sp. H-CA8f as a complete genome drawing displaying only metabolism COG categories.
 </p>
 
 There is an option to only draw specific COGs categories using the ``--cogs`` flag. For example, displaying only the Q and X categories.
@@ -232,7 +232,7 @@ genovi -i input_test/Rhodococcus_H-CA8f.gbff -s complete --cogs QX
 
 ![](https://github.com/robotoD/GenoVi/blob/main/output_test/Rhodococcus_H-CA8f_QX.png)
 <p align = "center">
-Rhodococcus sp. H-CA8f as a complete genome drawing displaying only X and Q COG categories.
+<i>Rhodococcus</i> sp. H-CA8f as a complete genome drawing displaying only X and Q COG categories.
 </p>
 
 Additionally, there is an option to only display the top X number of COGs classification categories using ``--cogs`` flag. For example, displaying only the top 5 COGs categories.
@@ -243,7 +243,7 @@ genovi -i input_test/Rhodococcus_H-CA8f.gbff -s complete --cogs 5
 
 ![](https://github.com/robotoD/GenoVi/blob/main/output_test/Rhodococcus_H-CA8f_top5.png)
 <p align = "center">
-Rhodococcus sp. H-CA8f as a complete genome drawing displaying only top 5 COG categories.
+<i>Rhodococcus</i> sp. H-CA8f as a complete genome drawing displaying only top 5 COG categories.
 </p>
 
 ### Alignment <a name="alig"></a> 
@@ -295,7 +295,7 @@ In the case of a complete genome, **tem** directory files will be generated for 
 `--title_position`. Title position in the figure. Options: `top`, `bottom`, or `center` of the image.
 
 ### Italic words <a name="ital"></a>
-`--italic_words`. If required, a number of words of the title could be written in italic. As the title is intended for organism specification, the default is `2`. For example, if the title is “Paraburkholderia xenovorans LB400”, then “Paraburkholderia xenovorans” would be in italics, but “LB400” would not.
+`--italic_words`. If required, a number of words of the title could be written in italic. As the title is intended for organism specification, the default is `2`. For example, if the title is “Paraburkholderia xenovorans LB400”, then “*Paraburkholderia xenovorans*” would be in italics, but “LB400” would not.
 
 ### Size <a name="size"></a>
 `--size`. To display the genome size (in base pairs) of each circular representation.
@@ -310,13 +310,13 @@ genovi -i input_test/Streptomyces_H-KF8.gbff -s draft -t 'Streptomyces sp. H-KF8
 
 ![](https://github.com/robotoD/GenoVi/blob/main/output_test/Streptomyces_H-KF8.svg)
 <p align = "center">
-Streptomyces sp. H-KF8 as a draft genome drawing displaying title and size.
+<i>Streptomyces</i> sp. H-KF8 as a draft genome drawing displaying title and size.
 </p>
 
 ### Tracks <a name="tracks"></a>
 `-te`. Adds a space break in the circular representation, including captions for each track within the ideogram. 
 
-Using the genome of the strain Alcaligenes aquatilis QD168 as an example. This genome is a complete assembly consisting of a unique chromosome, therefore whether the flag `-s draft` or `-s complete` is irrelevant. We will add the -te flag to add space in the ideogram, including captions of each feature. Additionally, we will use the "blossom" color palette.
+Using the genome of the strain *Alcaligenes aquatilis* QD168 as an example. This genome is a complete assembly consisting of a unique chromosome, therefore whether the flag `-s draft` or `-s complete` is irrelevant. We will add the -te flag to add space in the ideogram, including captions of each feature. Additionally, we will use the "blossom" color palette.
 
 ```
 genovi -i input_test/Alcaligenes_aquatilis_QD168.gbff -s complete -te -cs blossom
@@ -324,11 +324,11 @@ genovi -i input_test/Alcaligenes_aquatilis_QD168.gbff -s complete -te -cs blosso
 
 ![](https://github.com/robotoD/GenoVi/blob/main/output_test/A_aquatilis_QD168.svg)
 <p align = "center">
-A. aquatilis QD168
+<i>Alcaligenes aquatilis</i> QD168 complete genome representation by GenoVi using the blossom colour palette
 </p>
 
 ## Archaea dataset example
-GenoVi also works with archaeal genomes. Using the genome of the strain Sulfolobus acidocaldarius DG1, we will represent its genome with the autumn color scheme, and use the -te flag to add space in the ideogram explaining each track.
+GenoVi also works with archaeal genomes. Using the genome of the strain *Sulfolobus acidocaldarius* DG1, we will represent its genome with the autumn color scheme, and use the -te flag to add space in the ideogram explaining each track.
 
 ```
 genovi -i input_test/Sulfolobus_acidocaldarius_DG1.gbff -s complete -bc white-cs autumn -te --size
@@ -337,7 +337,7 @@ genovi -i input_test/Sulfolobus_acidocaldarius_DG1.gbff -s complete -bc white-cs
 
 ![](https://github.com/robotoD/GenoVi/blob/main/output_test/Sulfolobus_acidocaldarius_DG1.svg)
 <p align = "center">
-Sulfolobus acidocaldarius DG1
+<i>Sulfolobus acidocaldarius</i> DG1 complete genome representation by GenoVi using the autumn colour palette
 </p>
 
 ### Color scheme <a name="color"></a>
@@ -420,14 +420,16 @@ Histogram of COG categories
 
 ![](https://github.com/robotoD/GenoVi/blob/main/Figures/P_xenovorans_LB400_COG_Heatmap.png)
 <p align = "center">
-Heatmap displaying COG categories of each replicon of Paraburkholderia xenovorans LB400
+Heatmap displaying COG categories of each replicon of <i>Paraburkholderia xenovorans</i> LB400.
 </p>
 
 ## Publication <a name="pub"></a>
-Cumsille et al., 2023
+Cumsille, A., Durán, R.E., Rodríguez-Delherbe, A., Saona-Urmeneta, V., Cámara, B., Seeger, M., Araya, M., Jara, N., Buil-Aranda, C. (2023). GenoVi, an open-source automated circular genome visualizer for bacteria and archaea. (Accepted)
 
 ## Acknowledgments <a name="ack"></a>
 
+This work was supported by Proyecto USM Multidisciplinarios 2020, Fondecyt 1200756 grants. 
+A.C. acknowledges ANID 21191625 PhD fellowship and Programa de Incentivos a la Iniciación Científica, UTFSM. 
 
 ## Citation and License
 
